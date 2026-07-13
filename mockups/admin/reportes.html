@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportes — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="rep">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Reportes</span></nav>
+        <h1 style="font-size:1.9rem">Reportes</h1>
+      </div>
+      <div class="flex gap8" style="flex-wrap:wrap">
+        <div class="chip-row">
+          <button class="chip">Día</button><button class="chip">Semana</button><button class="chip is-active">Mes</button>
+        </div>
+        <select class="select" style="width:auto;min-height:40px;padding:8px 44px 8px 16px"><option>Julio 2026</option><option>Junio 2026</option></select>
+        <button class="btn btn-light btn-sm" onclick="toast('Reporte exportado a PDF')">⇩ PDF</button>
+        <button class="btn btn-light btn-sm" onclick="toast('Reporte exportado a Excel')">⇩ Excel</button>
+      </div>
+    </div>
+
+    <div class="grid mb32" style="grid-template-columns:repeat(4,1fr);gap:16px" id="rp-kpis">
+      <div class="kpi"><div class="k-label">Ventas del mes</div><div class="k-value">$43,640</div><div class="k-delta k-up">▲ 9% vs. junio</div></div>
+      <div class="kpi"><div class="k-label">Citas realizadas</div><div class="k-value">107</div><div class="k-delta k-up">▲ 6 citas</div></div>
+      <div class="kpi"><div class="k-label">Retención de clientas</div><div class="k-value">78%</div><div class="k-delta k-up">▲ 3 pts</div></div>
+      <div class="kpi"><div class="k-label">Cancelaciones / No-show</div><div class="k-value">5 / 2</div><div class="k-delta k-down">4.6% del total</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:24px;align-items:start" id="rp-cols">
+      <div class="card card-body">
+        <div class="flex jcb aic mb24"><h3 style="font-size:1.2rem">Citas por semana · julio</h3><span class="caption">■ Realizadas &nbsp;□ Canceladas</span></div>
+        <!-- Gráfica de barras SVG -->
+        <svg viewBox="0 0 560 240" style="width:100%" role="img" aria-label="Gráfica de citas por semana">
+          <line x1="40" y1="200" x2="540" y2="200" stroke="#CBBFAE"/>
+          <line x1="40" y1="140" x2="540" y2="140" stroke="#E4DACC" stroke-dasharray="4 4"/>
+          <line x1="40" y1="80" x2="540" y2="80" stroke="#E4DACC" stroke-dasharray="4 4"/>
+          <text x="30" y="204" font-size="11" fill="#8A837D" text-anchor="end" font-family="Inter">0</text>
+          <text x="30" y="144" font-size="11" fill="#8A837D" text-anchor="end" font-family="Inter">15</text>
+          <text x="30" y="84" font-size="11" fill="#8A837D" text-anchor="end" font-family="Inter">30</text>
+          <g>
+            <rect x="70" y="96" width="48" height="104" rx="6" fill="#6C304A"/>
+            <rect x="124" y="188" width="14" height="12" rx="3" fill="#D9CABC"/>
+            <text x="100" y="222" font-size="11" fill="#57514C" text-anchor="middle" font-family="Inter">Sem 1</text>
+            <rect x="190" y="84" width="48" height="116" rx="6" fill="#6C304A"/>
+            <rect x="244" y="192" width="14" height="8" rx="3" fill="#D9CABC"/>
+            <text x="220" y="222" font-size="11" fill="#57514C" text-anchor="middle" font-family="Inter">Sem 2</text>
+            <rect x="310" y="108" width="48" height="92" rx="6" fill="#6C304A"/>
+            <rect x="364" y="184" width="14" height="16" rx="3" fill="#D9CABC"/>
+            <text x="340" y="222" font-size="11" fill="#57514C" text-anchor="middle" font-family="Inter">Sem 3</text>
+            <rect x="430" y="120" width="48" height="80" rx="6" fill="#C98F96"/>
+            <text x="460" y="222" font-size="11" fill="#57514C" text-anchor="middle" font-family="Inter">Sem 4*</text>
+          </g>
+          <text x="460" y="112" font-size="10" fill="#8A837D" text-anchor="middle" font-family="Inter">en curso</text>
+        </svg>
+      </div>
+
+      <div style="display:grid;gap:24px">
+        <div class="card card-body">
+          <h3 style="font-size:1.2rem" class="mb24">Ventas por servicio</h3>
+          <div style="display:grid;gap:12px">
+            <div><div class="flex jcb small mb8"><span>Gel semipermanente</span><strong>$15,960</strong></div><div class="meter"><span style="width:82%"></span></div></div>
+            <div><div class="flex jcb small mb8"><span>Acrílico nail art</span><strong>$12,440</strong></div><div class="meter"><span style="width:64%"></span></div></div>
+            <div><div class="flex jcb small mb8"><span>Acrílico natural</span><strong>$7,150</strong></div><div class="meter"><span style="width:37%"></span></div></div>
+            <div><div class="flex jcb small mb8"><span>Pedicure spa</span><strong>$5,720</strong></div><div class="meter"><span style="width:29%"></span></div></div>
+            <div><div class="flex jcb small mb8"><span>Otros</span><strong>$2,370</strong></div><div class="meter"><span style="width:12%"></span></div></div>
+          </div>
+        </div>
+        <div class="card card-body">
+          <h3 style="font-size:1.2rem" class="mb24">Productividad por manicurista</h3>
+          <div class="table-wrap" style="border:none">
+            <table class="tbl">
+              <thead><tr><th>Nombre</th><th class="num">Citas</th><th class="num">Ingresos</th><th class="num">Ocup.</th></tr></thead>
+              <tbody>
+                <tr><td>Fernanda</td><td class="num">46</td><td class="num">$21,480</td><td class="num">88%</td></tr>
+                <tr><td>Valeria</td><td class="num">38</td><td class="num">$19,940</td><td class="num">76%</td></tr>
+                <tr><td>Daniela</td><td class="num">31</td><td class="num">$14,760</td><td class="num">69%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-body mt24">
+      <div class="flex jcb aic mb24"><h3 style="font-size:1.2rem">Anticipos en línea vs. cobro en salón</h3><span class="caption">— Anticipos &nbsp;— Salón</span></div>
+      <svg viewBox="0 0 560 180" style="width:100%" role="img" aria-label="Tendencia de anticipos y cobros">
+        <line x1="40" y1="150" x2="540" y2="150" stroke="#CBBFAE"/>
+        <line x1="40" y1="95" x2="540" y2="95" stroke="#E4DACC" stroke-dasharray="4 4"/>
+        <line x1="40" y1="40" x2="540" y2="40" stroke="#E4DACC" stroke-dasharray="4 4"/>
+        <polyline points="60,120 180,108 300,96 420,88 520,78" fill="none" stroke="#6C304A" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="60,84 180,76 300,70 420,58 520,52" fill="none" stroke="#C98F96" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <circle cx="520" cy="78" r="4" fill="#6C304A"/><circle cx="520" cy="52" r="4" fill="#C98F96"/>
+        <text x="60" y="168" font-size="11" fill="#57514C" font-family="Inter" text-anchor="middle">Mar</text>
+        <text x="180" y="168" font-size="11" fill="#57514C" font-family="Inter" text-anchor="middle">Abr</text>
+        <text x="300" y="168" font-size="11" fill="#57514C" font-family="Inter" text-anchor="middle">May</text>
+        <text x="420" y="168" font-size="11" fill="#57514C" font-family="Inter" text-anchor="middle">Jun</text>
+        <text x="520" y="168" font-size="11" fill="#57514C" font-family="Inter" text-anchor="middle">Jul</text>
+      </svg>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>@media(max-width:1100px){#rp-kpis{grid-template-columns:repeat(2,1fr)!important}#rp-cols{grid-template-columns:1fr!important}}@media(max-width:600px){#rp-kpis{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

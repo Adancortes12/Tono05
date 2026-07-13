@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios — Tono 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tono05.css">
+</head>
+<body data-page="servicios">
+
+<div id="site-header"></div>
+
+<!-- Hero editorial pequeño -->
+<section class="section-tight" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">El menú completo</span>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem)">Servicios</h1>
+    <p class="muted mt16" style="max-width:520px">Precios claros, duración real y anticipo visible desde el inicio.
+    Todos los servicios incluyen esterilización completa y café de cortesía.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <!-- Filtros desktop -->
+    <div class="flex jcb aic mb32" style="gap:16px;flex-wrap:wrap">
+      <div class="chip-row" id="filtros">
+        <button class="chip is-active" data-cat="todos" onclick="filtrar(this)">Todos</button>
+        <button class="chip" data-cat="natural" onclick="filtrar(this)">Natural</button>
+        <button class="chip" data-cat="gel" onclick="filtrar(this)">Gel</button>
+        <button class="chip" data-cat="acrilico" onclick="filtrar(this)">Acrílico</button>
+        <button class="chip" data-cat="nailart" onclick="filtrar(this)">Nail Art</button>
+        <button class="chip" data-cat="pedicure" onclick="filtrar(this)">Pedicure</button>
+      </div>
+      <div class="flex gap12 aic">
+        <button class="btn btn-light btn-sm show-mobile" onclick="openModal('modal-filtros')" style="display:none">☰ Filtros</button>
+        <label class="caption hide-mobile" for="orden" style="white-space:nowrap">Ordenar por</label>
+        <select class="select hide-mobile" id="orden" style="min-height:40px;width:auto;padding:8px 44px 8px 16px;font-size:var(--small)" onchange="toast('Catálogo ordenado por '+this.options[this.selectedIndex].text.toLowerCase())">
+          <option>Popularidad</option>
+          <option>Precio: menor a mayor</option>
+          <option>Precio: mayor a menor</option>
+          <option>Duración</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="catalogo">
+      <!-- Tarjeta de servicio -->
+      <article class="card serv" data-cat="natural" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img tint-soft"><img src="assets/img/hero.jpg" alt="Manicura clásica"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Natural</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Manicura clásica</h3><span class="tag-price">$300</span></div>
+          <p class="caption mb16">Limado, cutícula, hidratación y esmaltado tradicional con acabado natural.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 45 min</span><span>Anticipo <strong>$100</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+
+      <article class="card serv" data-cat="gel" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img"><img src="assets/img/servicio1.jpg" alt="Gel semipermanente"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Gel</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Gel semipermanente</h3><span class="tag-price">$420</span></div>
+          <p class="caption mb16">Color de larga duración con acabado espejo hasta por 3 semanas.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 60 min</span><span>Anticipo <strong>$150</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+
+      <article class="card serv" data-cat="acrilico" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img tint-warm"><img src="assets/img/editorial.jpg" alt="Acrílico natural"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Acrílico</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Acrílico natural</h3><span class="tag-price">$550</span></div>
+          <p class="caption mb16">Estructura y largo a tu medida con apariencia limpia y natural.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 90 min</span><span>Anticipo <strong>$200</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+
+      <article class="card serv" data-cat="acrilico nailart" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img tint-clay"><img src="assets/img/hero.jpg" alt="Acrílico con nail art"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Nail Art</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Acrílico con nail art</h3><span class="tag-price">desde $720</span></div>
+          <p class="caption mb16">Diseño personalizado a mano alzada: trazos, relieve, foil y efecto 3D.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 120 min</span><span>Anticipo <strong>$250</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+
+      <article class="card serv" data-cat="pedicure" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img tint-cool"><img src="assets/img/servicio1.jpg" alt="Pedicure spa"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Pedicure</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Pedicure spa</h3><span class="tag-price">$520</span></div>
+          <p class="caption mb16">Exfoliación, hidratación profunda, masaje y esmaltado en sillón de descanso.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 75 min</span><span>Anticipo <strong>$180</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+
+      <article class="card serv" data-cat="natural" style="grid-column:span 4">
+        <a class="card-link" href="servicio.html"><div class="card-img tint-mono"><img src="assets/img/editorial.jpg" alt="Retiro de producto"></div></a>
+        <div class="card-body">
+          <span class="chip" style="min-height:28px;padding:2px 12px;pointer-events:none;margin-bottom:12px">Natural</span>
+          <div class="flex jcb aic mb8"><h3 style="font-size:1.3rem">Retiro de producto</h3><span class="tag-price">$180</span></div>
+          <p class="caption mb16">Retiro seguro de gel o acrílico sin dañar tu uña natural, con hidratación final.</p>
+          <div class="flex jcb aic caption mb16"><span>⏱ 30 min</span><span>Anticipo <strong>$80</strong></span></div>
+          <a class="btn btn-primary" href="reservar.html" style="width:100%">Reservar</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Estado vacío -->
+    <div class="empty" id="vacio" style="display:none">
+      <div class="empty-icon">✦</div>
+      <h3>No encontramos servicios con ese filtro</h3>
+      <p>Prueba con otra categoría o restablece los filtros para ver el menú completo.</p>
+      <button class="btn btn-secondary" onclick="filtrar(document.querySelector('[data-cat=todos]'))">Restablecer filtros</button>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de filtros (bottom sheet en móvil) -->
+<div class="overlay" id="modal-filtros" role="dialog" aria-modal="true" aria-labelledby="mf-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mf-t">Filtrar servicios</h3><p>Encuentra justo lo que buscas.</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-filtros')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Categoría</label>
+        <div class="chip-row">
+          <button class="chip is-active">Todas</button><button class="chip">Natural</button><button class="chip">Gel</button>
+          <button class="chip">Acrílico</button><button class="chip">Nail Art</button><button class="chip">Pedicure</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mf-orden">Ordenar por</label>
+        <select class="select" id="mf-orden"><option>Popularidad</option><option>Precio: menor a mayor</option><option>Precio: mayor a menor</option><option>Duración</option></select>
+      </div>
+      <div class="field">
+        <label for="mf-precio">Precio máximo</label>
+        <select class="select" id="mf-precio"><option>Sin límite</option><option>Hasta $300</option><option>Hasta $500</option><option>Hasta $800</option></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" onclick="closeModal('modal-filtros')">Limpiar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-filtros');toast('Filtros aplicados')">Aplicar filtros</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/tono05.js"></script>
+<script>
+function filtrar(chip){
+  document.querySelectorAll("#filtros .chip").forEach(c=>c.classList.remove("is-active"));
+  chip.classList.add("is-active");
+  const cat=chip.dataset.cat;
+  let visibles=0;
+  document.querySelectorAll("#catalogo .serv").forEach(card=>{
+    const show = cat==="todos" || card.dataset.cat.includes(cat);
+    card.style.display = show ? "" : "none";
+    if(show) visibles++;
+  });
+  document.getElementById("vacio").style.display = visibles ? "none" : "";
+  document.getElementById("catalogo").style.display = visibles ? "" : "none";
+}
+// Demo del estado vacío: la combinación "pedicure + gel" no existe; se accede filtrando dos veces rápido.
+const params=new URLSearchParams(location.search);
+if(params.get("cat")){
+  const c=document.querySelector(`[data-cat="${params.get("cat")}"]`);
+  if(c) filtrar(c);
+}
+</script>
+<style>
+@media(max-width:900px){.serv{grid-column:span 8!important}}
+@media(max-width:600px){.serv{grid-column:span 4!important}}
+@media(max-width:700px){.show-mobile{display:inline-flex!important}}
+</style>
+</body>
+</html>

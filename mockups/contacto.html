@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto y ubicación — Tono 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tono05.css">
+</head>
+<body data-page="contacto">
+
+<div id="site-header"></div>
+
+<section class="section-tight" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Contacto</span>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem)">Aquí nos encuentras</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid" style="align-items:start">
+      <div style="grid-column:span 5" class="ct-a">
+        <h3 class="mb24">El estudio</h3>
+        <dl class="small" style="display:grid;gap:16px">
+          <div><dt class="caption" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">Dirección</dt>
+            <dd class="mt8">Av. Pablo Silva 210, Col. Centro<br>Villa de Álvarez, Colima, 28970</dd></div>
+          <div><dt class="caption" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">Horario</dt>
+            <dd class="mt8">Martes a viernes · 10:00 – 19:00<br>Sábado · 10:00 – 18:00<br>Domingo y lunes · Cerrado</dd></div>
+          <div><dt class="caption" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">WhatsApp</dt>
+            <dd class="mt8">312 123 4567 <span class="muted">(solo mensajes)</span></dd></div>
+          <div><dt class="caption" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">Correo</dt>
+            <dd class="mt8">hola@tono05.mx</dd></div>
+        </dl>
+        <div class="flex gap12 mt32" style="flex-wrap:wrap">
+          <button class="btn btn-secondary" onclick="toast('Abriendo Google Maps…')">Cómo llegar</button>
+          <button class="btn btn-light" onclick="toast('Abriendo WhatsApp…')">WhatsApp</button>
+        </div>
+        <div class="ph mt32" style="aspect-ratio:16/10;border-radius:var(--r-lg)">
+          <span class="ph-note">Mapa · Villa de Álvarez, Colima</span>
+          <svg viewBox="0 0 600 380" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+            <path d="M0 120 L600 90 M0 240 L600 260 M140 0 L160 380 M320 0 L300 380 M470 0 L490 380" stroke="#CBBFAE" stroke-width="1.5" fill="none"/>
+            <circle cx="310" cy="175" r="10" fill="#6C304A"/>
+            <text x="310" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#24211F">Tono 05</text>
+          </svg>
+        </div>
+      </div>
+
+      <div style="grid-column:7/span 6" class="ct-b">
+        <div class="card card-body">
+          <h3 class="mb8">Escríbenos</h3>
+          <p class="muted small mb24">Para dudas de servicios, colaboraciones o eventos. Si quieres agendar, es más rápido <a href="reservar.html" style="color:var(--wine)">reservar en línea</a>.</p>
+          <div class="field"><label for="ct-nombre">Nombre</label><input class="input" id="ct-nombre" placeholder="Tu nombre"></div>
+          <div class="field"><label for="ct-mail">Correo</label><input class="input" id="ct-mail" type="email" placeholder="tu@correo.com"></div>
+          <div class="field"><label for="ct-tema">Tema</label>
+            <select class="select" id="ct-tema"><option>Dudas sobre un servicio</option><option>Mi reservación</option><option>Colaboraciones</option><option>Eventos y grupos</option><option>Otro</option></select></div>
+          <div class="field"><label for="ct-msj">Mensaje</label><textarea class="textarea" id="ct-msj" placeholder="Cuéntanos en qué podemos ayudarte"></textarea></div>
+          <button class="btn btn-primary btn-lg" style="width:100%" onclick="demoLoading(this,1000,()=>toast('Mensaje enviado. Te respondemos pronto ✓'))">Enviar mensaje</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/tono05.js"></script>
+<style>
+@media(max-width:900px){.ct-a,.ct-b{grid-column:span 8!important}}
+@media(max-width:600px){.ct-a,.ct-b{grid-column:span 4!important}}
+</style>
+</body>
+</html>

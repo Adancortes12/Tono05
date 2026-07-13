@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi agenda — Portal de manicurista · Tono 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tono05.css">
+</head>
+<body data-page="staff">
+
+<header class="site-header">
+  <div class="bar" style="height:68px">
+    <a class="logo" href="index.html">Tono <em>05</em> <span class="logo-sub">Portal del equipo</span></a>
+    <div class="flex aic gap12">
+      <span class="caption hide-mobile">Fernanda Ríos</span>
+      <span class="avatar" style="width:36px;height:36px;font-size:12px">FR</span>
+      <a class="account" href="login.html" style="font-size:var(--caption);text-decoration:none;color:var(--ink-70)">Salir</a>
+    </div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap" style="max-width:960px">
+    <div class="flex jcb aic mb24" style="flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-size:1.9rem">Hola, Fer</h1>
+        <p class="caption">Sábado 12 de julio · Tienes <strong>3 citas</strong> hoy</p>
+      </div>
+      <div class="chip-row">
+        <button class="chip is-active">Hoy</button>
+        <button class="chip">Esta semana</button>
+        <button class="chip">Próximas</button>
+      </div>
+    </div>
+
+    <!-- Resumen del día -->
+    <div class="grid mb32" style="grid-template-columns:repeat(3,1fr);gap:12px" id="st-kpis">
+      <div class="kpi" style="padding:14px 18px"><div class="k-label">Citas hoy</div><div class="k-value" style="font-size:1.5rem">3</div></div>
+      <div class="kpi" style="padding:14px 18px"><div class="k-label">Tiempo agendado</div><div class="k-value" style="font-size:1.5rem">3.5 h</div></div>
+      <div class="kpi" style="padding:14px 18px"><div class="k-label">Comisión del día</div><div class="k-value" style="font-size:1.5rem">$517</div></div>
+    </div>
+
+    <!-- Agenda del día -->
+    <h3 style="font-size:1.25rem" class="mb16">Mi agenda de hoy</h3>
+    <div style="display:grid;gap:12px" class="mb32">
+
+      <div class="card card-body" style="border-left:4px solid var(--sage)">
+        <div class="flex jcb aic mb8" style="flex-wrap:wrap;gap:8px">
+          <strong>10:00 – 11:00 · Lucía Ramos</strong>
+          <span class="badge badge-completada">Completada</span>
+        </div>
+        <p class="small muted mb8">Manicura clásica · 45 min · Primera visita</p>
+        <div class="flex gap8" style="flex-wrap:wrap">
+          <button class="btn btn-light btn-sm" onclick="openModal('modal-nota-post')">＋ Nota posterior</button>
+        </div>
+      </div>
+
+      <div class="card card-body" style="border-left:4px solid #4A5878">
+        <div class="flex jcb aic mb8" style="flex-wrap:wrap;gap:8px">
+          <strong>11:30 – 12:30 · Sofía Herrera</strong>
+          <span class="badge badge-proceso">En proceso</span>
+        </div>
+        <p class="small muted mb8">Gel semipermanente · 60 min · Cliente frecuente (6 citas)</p>
+        <div class="alert alert-info mb8" style="padding:10px 14px"><span>✎</span><div class="small">Nota de la clienta: “Rojo terracota como la vez pasada, gracias :)”</div></div>
+        <div class="flex gap8" style="flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="openModal('modal-estado-st')">Marcar completada</button>
+          <button class="btn btn-light btn-sm" onclick="openModal('modal-nota-post')">＋ Nota</button>
+        </div>
+      </div>
+
+      <div class="card card-body" style="border-left:4px solid var(--sage)">
+        <div class="flex jcb aic mb8" style="flex-wrap:wrap;gap:8px">
+          <strong>16:30 – 17:30 · M. Fernanda López</strong>
+          <span class="badge badge-confirmada">Confirmada</span>
+        </div>
+        <p class="small muted mb8">Gel semipermanente · 60 min · 8 citas previas · Anticipo pagado ✓</p>
+        <div class="alert alert-info mb8" style="padding:10px 14px"><span>✎</span><div class="small">“Similar a mi favorito Azul cerámica, en tono más claro.” · <a href="#" style="color:var(--wine)" onclick="toast('Imagen de inspiración abierta');return false">Ver inspiración adjunta</a></div></div>
+        <div class="flex gap8" style="flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="openModal('modal-estado-st')">Iniciar servicio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximas + comisiones -->
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px" id="st-cols">
+      <div>
+        <h3 style="font-size:1.25rem" class="mb16">Próximas citas</h3>
+        <div class="card" style="display:flex;flex-direction:column">
+          <div class="flex jcb aic" style="padding:14px 20px;border-bottom:1px solid var(--line)"><div><strong class="small">Mar 15 · 16:30</strong><p class="caption">M. Fernanda L. · Gel semipermanente</p></div><span class="badge badge-confirmada">Confirmada</span></div>
+          <div class="flex jcb aic" style="padding:14px 20px;border-bottom:1px solid var(--line)"><div><strong class="small">Mié 16 · 10:00</strong><p class="caption">Regina S. · Acrílico nail art</p></div><span class="badge badge-confirmada">Confirmada</span></div>
+          <div class="flex jcb aic" style="padding:14px 20px"><div><strong class="small">Mié 16 · 13:00</strong><p class="caption">Brenda C. · Gel semipermanente</p></div><span class="badge badge-pendiente">Pendiente</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.25rem" class="mb16">Mis comisiones · julio</h3>
+        <div class="card card-body">
+          <div class="flex jcb small mb8"><span class="muted">Servicios completados</span><strong>46</strong></div>
+          <div class="flex jcb small mb8"><span class="muted">Comisión generada (45%)</span><strong>$9,666</strong></div>
+          <div class="flex jcb small mb16"><span class="muted">Pagado a la fecha</span><strong style="color:var(--sage)">$6,200 ✓</strong></div>
+          <div class="meter sage mb8"><span style="width:64%"></span></div>
+          <p class="caption">Corte de comisiones: 31 de julio</p>
+        </div>
+        <p class="caption mt16">Por privacidad, este portal solo muestra tu propia agenda y comisiones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal cambiar estado (manicurista) -->
+<div class="overlay" id="modal-estado-st" role="dialog" aria-modal="true" aria-labelledby="mes-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mes-t">Actualizar estado de la cita</h3><p>Sofía Herrera · Gel semipermanente · 11:30</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-estado-st')">✕</button>
+    </div>
+    <div class="modal-body" style="display:grid;gap:8px">
+      <label class="rv-opt sm"><input type="radio" name="est"><span class="rv-body"><span class="badge badge-proceso">En proceso</span></span></label>
+      <label class="rv-opt sm"><input type="radio" name="est" checked><span class="rv-body"><span class="badge badge-completada">Completada</span></span></label>
+      <label class="rv-opt sm"><input type="radio" name="est"><span class="rv-body"><span class="badge badge-noshow">No asistió</span></span></label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" onclick="closeModal('modal-estado-st')">Cancelar</button>
+      <button class="btn btn-primary" onclick="demoLoading(this,700,()=>{closeModal('modal-estado-st');toast('Cita marcada como completada ✓')})">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal nota posterior -->
+<div class="overlay" id="modal-nota-post" role="dialog" aria-modal="true" aria-labelledby="mnp-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mnp-t">Nota posterior al servicio</h3><p>Ayuda a tus compañeras (y a tu yo del futuro) en la próxima cita.</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-nota-post')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label for="np-txt">Nota interna</label>
+        <textarea class="textarea" id="np-txt" placeholder="Ej. Usó tono #42 terracota; cutícula sensible, limado suave."></textarea></div>
+      <label class="check"><input type="checkbox" checked> <span class="small">Guardar foto del resultado en su ficha</span></label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" onclick="closeModal('modal-nota-post')">Cancelar</button>
+      <button class="btn btn-primary" onclick="demoLoading(this,700,()=>{closeModal('modal-nota-post');toast('Nota guardada en la ficha ✓')})">Guardar nota</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/tono05.js"></script>
+<style>
+.rv-opt{display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer}
+.rv-opt:has(input:checked){border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-tint)}
+.rv-opt input{width:18px;height:18px;accent-color:var(--wine)}
+@media(max-width:700px){#st-kpis{grid-template-columns:1fr!important}#st-cols{grid-template-columns:1fr!important}}
+</style>
+</body>
+</html>

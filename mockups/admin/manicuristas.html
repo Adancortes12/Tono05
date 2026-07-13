@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manicuristas — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="mani">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Manicuristas</span></nav>
+        <h1 style="font-size:1.9rem">Gestión de manicuristas</h1>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="toast('Alta de manicurista (mismo formulario del perfil)')">＋ Agregar manicurista</button>
+    </div>
+
+    <div class="grid mb32" style="grid-template-columns:repeat(3,1fr);gap:16px" id="mani-cards">
+      <div class="card card-body">
+        <div class="flex aic gap16 mb16"><span class="avatar lg">FR</span><div><strong>Fernanda Ríos</strong><p class="caption">★ 4.9 · 7 años · Comisión 45%</p></div></div>
+        <div class="flex jcb small mb8"><span class="muted">Ocupación del mes</span><strong>88%</strong></div>
+        <div class="meter mb16"><span style="width:88%"></span></div>
+        <div class="flex jcb small mb16"><span class="muted">Citas julio</span><strong>46</strong><span class="muted">Ingresos</span><strong>$21,480</strong></div>
+        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="openDrawer('drawer-mani')">Gestionar perfil</button>
+      </div>
+      <div class="card card-body">
+        <div class="flex aic gap16 mb16"><span class="avatar lg" style="background:var(--sage-tint);color:var(--sage)">VM</span><div><strong>Valeria Mendoza</strong><p class="caption">★ 4.8 · 5 años · Comisión 45%</p></div></div>
+        <div class="flex jcb small mb8"><span class="muted">Ocupación del mes</span><strong>76%</strong></div>
+        <div class="meter mb16"><span style="width:76%"></span></div>
+        <div class="flex jcb small mb16"><span class="muted">Citas julio</span><strong>38</strong><span class="muted">Ingresos</span><strong>$19,940</strong></div>
+        <span class="badge badge-pendiente mb16" style="margin-bottom:12px">Vacaciones 20–24 jul</span>
+        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="openDrawer('drawer-mani')">Gestionar perfil</button>
+      </div>
+      <div class="card card-body">
+        <div class="flex aic gap16 mb16"><span class="avatar lg" style="background:var(--wine-tint);color:var(--wine)">DT</span><div><strong>Gabriela Torres</strong><p class="caption">★ 5.0 · 4 años · Comisión 40%</p></div></div>
+        <div class="flex jcb small mb8"><span class="muted">Ocupación del mes</span><strong>69%</strong></div>
+        <div class="meter mb16"><span style="width:69%"></span></div>
+        <div class="flex jcb small mb16"><span class="muted">Citas julio</span><strong>31</strong><span class="muted">Ingresos</span><strong>$14,760</strong></div>
+        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="openDrawer('drawer-mani')">Gestionar perfil</button>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.25rem" class="mb16">Citas asignadas hoy</h3>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Manicurista</th><th>Hora</th><th>Clienta</th><th>Servicio</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Fernanda</td><td>11:30</td><td>Sofía Herrera</td><td>Gel semipermanente</td><td><span class="badge badge-proceso">En proceso</span></td></tr>
+          <tr><td>Fernanda</td><td>16:30</td><td>M. Fernanda López</td><td>Gel semipermanente</td><td><span class="badge badge-confirmada">Confirmada</span></td></tr>
+          <tr><td>Valeria</td><td>12:00</td><td>Karla Núñez</td><td>Acrílico natural</td><td><span class="badge badge-confirmada">Confirmada</span></td></tr>
+          <tr><td>Daniela</td><td>14:30</td><td>Ana Beltrán</td><td>Pedicure spa</td><td><span class="badge badge-confirmada">Confirmada</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Drawer perfil manicurista -->
+<div class="drawer" id="drawer-mani" role="dialog" aria-label="Perfil de manicurista" style="width:min(520px,100vw)">
+  <div style="padding:28px">
+    <div class="flex jcb aic mb24">
+      <div class="flex aic gap16"><span class="avatar lg">FR</span><div><h3>Fernanda Ríos</h3><p class="caption">fernanda@tono05.mx · desde 2023</p></div></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeDrawer('drawer-mani')">✕</button>
+    </div>
+
+    <div class="tabs mb8" data-tabs="#dm-panels">
+      <button class="tab is-active" data-target="#dm-horario">Horario</button>
+      <button class="tab" data-target="#dm-serv">Servicios</button>
+      <button class="tab" data-target="#dm-com">Comisiones</button>
+      <button class="tab" data-target="#dm-metricas">Métricas</button>
+    </div>
+
+    <div id="dm-panels">
+      <div class="tab-panel is-active" id="dm-horario">
+        <h4 class="mb16">Horario semanal</h4>
+        <dl class="small card card-body mb24" style="display:grid;grid-template-columns:auto 1fr;gap:8px 24px">
+          <dt class="muted">Mar – Vie</dt><dd><strong>10:00 – 19:00</strong> · comida 13:00–14:00</dd>
+          <dt class="muted">Sábado</dt><dd><strong>10:00 – 15:00</strong></dd>
+          <dt class="muted">Dom – Lun</dt><dd class="muted">Descanso</dd>
+        </dl>
+        <h4 class="mb16">Ausencias programadas</h4>
+        <div class="card card-body small flex jcb aic mb16"><div><strong>Vacaciones</strong><p class="caption">4 – 8 agosto · aprobadas</p></div><button class="btn btn-ghost btn-sm" style="color:var(--error)">Quitar</button></div>
+        <div class="flex gap8">
+          <button class="btn btn-secondary btn-sm" onclick="toast('Editor de horario')">Editar horario</button>
+          <button class="btn btn-light btn-sm" onclick="toast('Registrar ausencia o vacaciones')">＋ Ausencia</button>
+        </div>
+      </div>
+      <div class="tab-panel" id="dm-serv">
+        <h4 class="mb16">Servicios que realiza</h4>
+        <label class="check mb8"><input type="checkbox" checked> <span class="small">Gel semipermanente</span></label>
+        <label class="check mb8"><input type="checkbox" checked> <span class="small">Acrílico con nail art</span></label>
+        <label class="check mb8"><input type="checkbox" checked> <span class="small">Acrílico natural</span></label>
+        <label class="check mb8"><input type="checkbox" checked> <span class="small">Manicura clásica</span></label>
+        <label class="check mb16"><input type="checkbox"> <span class="small">Pedicure spa</span></label>
+        <button class="btn btn-primary btn-sm" onclick="toast('Servicios actualizados ✓')">Guardar</button>
+      </div>
+      <div class="tab-panel" id="dm-com">
+        <div class="field"><label>Esquema de comisión</label>
+          <select class="select"><option>Porcentaje del servicio</option><option>Monto fijo por cita</option></select></div>
+        <div class="field"><label for="dm-pct">Porcentaje</label><input class="input" id="dm-pct" value="45%" style="max-width:120px"></div>
+        <div class="card card-body small mb16" style="background:var(--ivory)">
+          <div class="flex jcb mb8"><span class="muted">Comisión julio (a la fecha)</span><strong>$9,666</strong></div>
+          <div class="flex jcb"><span class="muted">Pagado</span><strong style="color:var(--sage)">$6,200 ✓</strong></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="toast('Esquema actualizado ✓')">Guardar esquema</button>
+      </div>
+      <div class="tab-panel" id="dm-metricas">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="kpi" style="padding:14px 18px"><div class="k-label">Citas / mes</div><div class="k-value" style="font-size:1.5rem">46</div></div>
+          <div class="kpi" style="padding:14px 18px"><div class="k-label">Recompra</div><div class="k-value" style="font-size:1.5rem">86%</div></div>
+          <div class="kpi" style="padding:14px 18px"><div class="k-label">No-shows</div><div class="k-value" style="font-size:1.5rem">1</div></div>
+          <div class="kpi" style="padding:14px 18px"><div class="k-label">Ticket prom.</div><div class="k-value" style="font-size:1.5rem">$467</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>
+@media(max-width:1100px){#mani-cards{grid-template-columns:1fr!important}}
+</style>
+</body>
+</html>

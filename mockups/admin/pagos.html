@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagos y comisiones — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="pagos">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Pagos y comisiones</span></nav>
+        <h1 style="font-size:1.9rem">Pagos y comisiones</h1>
+      </div>
+      <div class="flex gap8">
+        <select class="select" style="width:auto;min-height:40px;padding:8px 44px 8px 16px" aria-label="Periodo"><option>Julio 2026</option><option>Junio 2026</option><option>Últimos 90 días</option></select>
+        <button class="btn btn-light btn-sm" onclick="toast('Reporte exportado a Excel')">⇩ Exportar</button>
+      </div>
+    </div>
+
+    <div class="grid mb32" style="grid-template-columns:repeat(4,1fr);gap:16px" id="pg-kpis">
+      <div class="kpi"><div class="k-label">Anticipos recibidos</div><div class="k-value">$14,230</div><div class="k-delta muted">71 pagos en línea</div></div>
+      <div class="kpi"><div class="k-label">Cobrado en salón</div><div class="k-value">$29,410</div><div class="k-delta muted">efectivo + terminal</div></div>
+      <div class="kpi"><div class="k-label">Saldos pendientes</div><div class="k-value">$6,890</div><div class="k-delta muted">de citas futuras</div></div>
+      <div class="kpi"><div class="k-label">Comisiones por pagar</div><div class="k-value">$11,270</div><div class="k-delta k-down">corte: 31 jul</div></div>
+    </div>
+
+    <div class="tabs mb8" data-tabs="#pg-panels">
+      <button class="tab is-active" data-target="#pg-mov">Movimientos</button>
+      <button class="tab" data-target="#pg-com">Comisiones</button>
+    </div>
+
+    <div id="pg-panels">
+      <div class="tab-panel is-active" id="pg-mov">
+        <div class="flex gap12 mb16" style="flex-wrap:wrap">
+          <button class="chip is-active">Todos</button>
+          <button class="chip">Aprobados</button>
+          <button class="chip">Pendientes</button>
+          <button class="chip">Rechazados</button>
+          <button class="chip">Reembolsos</button>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Fecha</th><th>Referencia</th><th>Clienta</th><th>Concepto</th><th>Método</th><th class="num">Monto</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>12 jul 10:14</td><td>MP-88213</td><td>Lucía Ramos</td><td>Saldo · Manicura clásica</td><td>Efectivo</td><td class="num">$200</td><td><span class="badge badge-pagado">Aprobado</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Comprobante PDF descargado')">PDF</button></td></tr>
+              <tr><td>12 jul 09:02</td><td>MP-88201</td><td>Regina Solís</td><td>Anticipo · Acrílico nail art</td><td>Mercado Pago</td><td class="num">$250</td><td><span class="badge badge-parcial">Pendiente</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Recordatorio enviado')">Recordar</button></td></tr>
+              <tr><td>11 jul 20:47</td><td>MP-88188</td><td>Brenda Cortés</td><td>Anticipo · Gel semipermanente</td><td>Mercado Pago</td><td class="num">$150</td><td><span class="badge badge-rechazado">Rechazado</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Se contactó a la clienta')">Contactar</button></td></tr>
+              <tr><td>10 jul 13:30</td><td>MP-88102</td><td>M. Fernanda López</td><td>Anticipo · Gel semipermanente</td><td>Mercado Pago</td><td class="num">$150</td><td><span class="badge badge-pagado">Aprobado</span></td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+              <tr><td>9 jul 17:22</td><td>MP-88064</td><td>Paty Miranda</td><td>Reembolso · Pedicure spa</td><td>Mercado Pago</td><td class="num" style="color:var(--error)">−$180</td><td><span class="badge badge-completada">Procesado</span></td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination"><button class="page-btn" disabled>←</button><button class="page-btn is-active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">→</button></div>
+      </div>
+
+      <div class="tab-panel" id="pg-com">
+        <div class="table-wrap mb24">
+          <table class="tbl">
+            <thead><tr><th>Manicurista</th><th>Esquema</th><th class="num">Servicios cobrados</th><th class="num">Comisión generada</th><th class="num">Pagado</th><th class="num">Por pagar</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fernanda Ríos</strong></td><td>45%</td><td class="num">$21,480</td><td class="num">$9,666</td><td class="num" style="color:var(--sage)">$6,200</td><td class="num"><strong>$3,466</strong></td><td><button class="btn btn-secondary btn-sm" onclick="toast('Pago de comisión registrado ✓')">Registrar pago</button></td></tr>
+              <tr><td><strong>Valeria Mendoza</strong></td><td>45%</td><td class="num">$19,940</td><td class="num">$8,973</td><td class="num" style="color:var(--sage)">$5,900</td><td class="num"><strong>$3,073</strong></td><td><button class="btn btn-secondary btn-sm" onclick="toast('Pago de comisión registrado ✓')">Registrar pago</button></td></tr>
+              <tr><td><strong>Daniela Torres</strong></td><td>40%</td><td class="num">$14,760</td><td class="num">$5,904</td><td class="num" style="color:var(--sage)">$4,100</td><td class="num"><strong>$1,804</strong></td><td><button class="btn btn-secondary btn-sm" onclick="toast('Pago de comisión registrado ✓')">Registrar pago</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-info"><span>ⓘ</span><div>Las comisiones se calculan sobre servicios <strong>completados y cobrados</strong>. Los anticipos de citas futuras no generan comisión hasta completarse la cita.</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>@media(max-width:1100px){#pg-kpis{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:600px){#pg-kpis{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clientas — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="cli">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Clientas</span></nav>
+        <h1 style="font-size:1.9rem">Gestión de clientas</h1>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="toast('Alta manual de clienta')">＋ Nueva clienta</button>
+    </div>
+
+    <div class="grid" style="grid-template-columns:380px 1fr;gap:24px;align-items:start" id="cli-cols">
+      <!-- Lista -->
+      <div>
+        <input class="input mb16" placeholder="Buscar por nombre o teléfono…" aria-label="Buscar clienta">
+        <div class="card" style="display:flex;flex-direction:column">
+          <button class="cli-row is-active"><span class="avatar">MF</span><div><strong class="small">M. Fernanda López</strong><p class="caption">8 citas · última: 28 jun</p></div></button>
+          <button class="cli-row"><span class="avatar" style="background:var(--sage-tint);color:var(--sage)">SH</span><div><strong class="small">Sofía Herrera</strong><p class="caption">6 citas · última: hoy</p></div></button>
+          <button class="cli-row"><span class="avatar" style="background:var(--wine-tint);color:var(--wine)">KN</span><div><strong class="small">Karla Núñez</strong><p class="caption">5 citas · última: 15 jul</p></div></button>
+          <button class="cli-row"><span class="avatar">AR</span><div><strong class="small">Alejandra Ruiz</strong><p class="caption">3 citas · 1 no-show</p></div></button>
+          <button class="cli-row"><span class="avatar" style="background:var(--sage-tint);color:var(--sage)">LR</span><div><strong class="small">Lucía Ramos</strong><p class="caption">2 citas · última: hoy</p></div></button>
+        </div>
+      </div>
+
+      <!-- Ficha -->
+      <div class="card card-body">
+        <div class="flex jcb aic mb24" style="flex-wrap:wrap;gap:12px">
+          <div class="flex aic gap16"><span class="avatar lg">MF</span>
+            <div><h3>María Fernanda López</h3><p class="caption">Clienta desde marzo 2025 · 312 555 0134 · mf.lopez@gmail.com</p></div></div>
+          <div class="flex gap8">
+            <button class="btn btn-secondary btn-sm" onclick="toast('Modal Nueva cita — ver Dashboard')">＋ Agendar cita</button>
+            <button class="btn btn-light btn-sm" onclick="toast('WhatsApp abierto')">WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="grid mb24" style="grid-template-columns:repeat(4,1fr);gap:12px" id="cli-kpis">
+          <div class="kpi" style="padding:12px 16px"><div class="k-label">Citas</div><div class="k-value" style="font-size:1.4rem">8</div></div>
+          <div class="kpi" style="padding:12px 16px"><div class="k-label">Gasto total</div><div class="k-value" style="font-size:1.4rem">$4,120</div></div>
+          <div class="kpi" style="padding:12px 16px"><div class="k-label">Cancelaciones</div><div class="k-value" style="font-size:1.4rem">1</div></div>
+          <div class="kpi" style="padding:12px 16px"><div class="k-label">No-shows</div><div class="k-value" style="font-size:1.4rem">0</div></div>
+        </div>
+
+        <div class="alert alert-success mb24"><span>◈</span><div><strong>Próxima cita: mar 15 jul, 16:30</strong>Gel semipermanente con Fernanda · anticipo pagado · crédito disponible $250</div></div>
+
+        <div class="tabs mb8" data-tabs="#cli-panels">
+          <button class="tab is-active" data-target="#cf-hist">Historial</button>
+          <button class="tab" data-target="#cf-pref">Preferencias</button>
+          <button class="tab" data-target="#cf-notas">Notas internas</button>
+          <button class="tab" data-target="#cf-disenos">Diseños</button>
+        </div>
+        <div id="cli-panels">
+          <div class="tab-panel is-active" id="cf-hist">
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>Fecha</th><th>Servicio</th><th>Manicurista</th><th class="num">Pagado</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>28 jun</td><td>Pedicure spa</td><td>Daniela</td><td class="num">$520</td><td><span class="badge badge-completada">Completada</span></td></tr>
+                  <tr><td>30 may</td><td>Gel semipermanente</td><td>Fernanda</td><td class="num">$420</td><td><span class="badge badge-completada">Completada</span></td></tr>
+                  <tr><td>18 abr</td><td>Acrílico nail art</td><td>Valeria</td><td class="num">$250 (crédito)</td><td><span class="badge badge-cancelada">Cancelada</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-panel" id="cf-pref">
+            <dl class="small" style="display:grid;grid-template-columns:auto 1fr;gap:10px 24px;max-width:480px">
+              <dt class="muted">Manicurista favorita</dt><dd><strong>Fernanda Ríos</strong></dd>
+              <dt class="muted">Forma preferida</dt><dd><strong>Almendra</strong></dd>
+              <dt class="muted">Paleta habitual</dt><dd><strong>Azules y nudes</strong></dd>
+              <dt class="muted">Alergias</dt><dd><strong>Ninguna registrada</strong></dd>
+              <dt class="muted">Notificaciones</dt><dd>WhatsApp ✓ · Correo ✓ · Promos ✕</dd>
+            </dl>
+          </div>
+          <div class="tab-panel" id="cf-notas">
+            <div class="card card-body small mb8" style="background:var(--ivory)"><strong>12 jun · Fernanda:</strong> Prefiere limado suave; sensibilidad en índice derecho.</div>
+            <div class="card card-body small mb16" style="background:var(--ivory)"><strong>30 may · Paola:</strong> Le interesa el paquete de temporada; avisarle en agosto.</div>
+            <button class="btn btn-secondary btn-sm" onclick="toast('Ver modal Añadir nota en Dashboard')">＋ Añadir nota interna</button>
+          </div>
+          <div class="tab-panel" id="cf-disenos">
+            <div class="flex gap12" style="flex-wrap:wrap">
+              <figure style="width:132px"><img src="../assets/img/hero.jpg" alt="" style="border-radius:var(--r-sm);aspect-ratio:1;object-fit:cover"><figcaption class="caption mt8">28 jun · Azul cerámica</figcaption></figure>
+              <figure style="width:132px"><img src="../assets/img/servicio1.jpg" alt="" style="border-radius:var(--r-sm);aspect-ratio:1;object-fit:cover"><figcaption class="caption mt8">30 may · Nude seda</figcaption></figure>
+              <figure style="width:132px"><img src="../assets/img/editorial.jpg" alt="" style="border-radius:var(--r-sm);aspect-ratio:1;object-fit:cover"><figcaption class="caption mt8">Favorito guardado</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>
+.cli-row{display:flex;gap:12px;align-items:center;padding:14px 20px;border:none;background:none;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.cli-row:last-child{border-bottom:none}
+.cli-row:hover{background:var(--ivory)}
+.cli-row.is-active{background:var(--wine-tint);border-left:3px solid var(--wine)}
+@media(max-width:1100px){#cli-cols{grid-template-columns:1fr!important}#cli-kpis{grid-template-columns:repeat(2,1fr)!important}}
+</style>
+</body>
+</html>

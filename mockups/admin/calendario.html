@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="cal">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Calendario</span></nav>
+        <h1 style="font-size:1.9rem">Calendario del equipo</h1>
+      </div>
+      <div class="flex gap8 aic" style="flex-wrap:wrap">
+        <div class="tabs" style="border:none;background:var(--white);border-radius:var(--r-sm);border:1px solid var(--line);padding:2px">
+          <button class="tab" style="padding:6px 16px;border:none">Día</button>
+          <button class="tab is-active" style="padding:6px 16px;border:none;background:var(--ink);color:var(--white);border-radius:6px">Semana</button>
+          <button class="tab" style="padding:6px 16px;border:none">Mes</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="toast('Modal Nueva cita — ver Dashboard')">＋ Nueva cita</button>
+      </div>
+    </div>
+
+    <div class="flex gap8 mb24 aic" style="flex-wrap:wrap">
+      <span class="caption" style="font-weight:600">Filtrar:</span>
+      <button class="chip is-active">Todas</button>
+      <button class="chip">● Fernanda</button>
+      <button class="chip">● Valeria</button>
+      <button class="chip">● Daniela</button>
+      <span style="flex:1"></span>
+      <div class="flex gap8 aic">
+        <button class="page-btn" aria-label="Semana anterior">←</button>
+        <strong class="small">14 – 19 de julio, 2026</strong>
+        <button class="page-btn" aria-label="Semana siguiente">→</button>
+      </div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="flex gap12 mb16 caption" style="flex-wrap:wrap">
+      <span class="badge badge-pendiente">Pendiente</span>
+      <span class="badge badge-confirmada">Confirmada</span>
+      <span class="badge badge-proceso">En proceso</span>
+      <span class="badge badge-completada">Completada</span>
+      <span class="badge badge-cancelada">Cancelada</span>
+      <span class="badge badge-noshow">No asistió</span>
+      <span class="chip" style="pointer-events:none;min-height:26px;padding:2px 12px;background:repeating-linear-gradient(45deg,var(--sand-tint),var(--sand-tint) 6px,#EBE2D5 6px,#EBE2D5 12px)">Bloqueado</span>
+    </div>
+
+    <!-- Grid semanal por manicurista (día seleccionado: martes 15) -->
+    <div class="table-wrap" style="overflow-x:auto">
+      <div style="display:grid;grid-template-columns:64px repeat(3,minmax(190px,1fr));min-width:700px;background:var(--white)">
+        <!-- Encabezados -->
+        <div class="cal-col-h"></div>
+        <div class="cal-col-h"><span class="avatar" style="width:32px;height:32px;font-size:12px">FR</span> Fernanda <span class="caption">5/6 citas</span></div>
+        <div class="cal-col-h"><span class="avatar" style="width:32px;height:32px;font-size:12px;background:var(--sage-tint);color:var(--sage)">VM</span> Valeria <span class="caption">4/6 citas</span></div>
+        <div class="cal-col-h"><span class="avatar" style="width:32px;height:32px;font-size:12px;background:var(--wine-tint);color:var(--wine)">DT</span> Daniela <span class="caption">3/6 citas</span></div>
+
+        <!-- Horas -->
+        <div class="cal-hours">
+          <span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span>
+        </div>
+
+        <!-- Columna Fernanda -->
+        <div class="cal-col">
+          <button class="evt badge-confirmada" style="top:0;height:60px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>10:00 · Lucía R.</strong><span>Manicura clásica</span></button>
+          <button class="evt badge-proceso" style="top:90px;height:60px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>11:30 · Sofía H.</strong><span>Gel semipermanente</span></button>
+          <div class="evt blocked" style="top:180px;height:60px"><strong>Comida</strong></div>
+          <button class="evt badge-confirmada" style="top:390px;height:60px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>16:30 · M. Fernanda L.</strong><span>Gel semipermanente</span></button>
+          <button class="evt badge-pendiente" style="top:480px;height:60px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>18:00 · Brenda C.</strong><span>Pendiente de anticipo</span></button>
+        </div>
+
+        <!-- Columna Valeria -->
+        <div class="cal-col">
+          <button class="evt badge-confirmada" style="top:120px;height:90px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>12:00 · Karla N.</strong><span>Acrílico natural · 90 min</span></button>
+          <div class="evt blocked" style="top:240px;height:60px"><strong>Comida</strong></div>
+          <button class="evt badge-confirmada" style="top:420px;height:120px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>17:00 · Regina S.</strong><span>Acrílico nail art · 120 min</span></button>
+        </div>
+
+        <!-- Columna Daniela -->
+        <div class="cal-col">
+          <button class="evt badge-completada" style="top:0;height:45px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>10:00 · Paty M.</strong><span>Retiro de producto</span></button>
+          <button class="evt badge-confirmada" style="top:270px;height:75px" onclick="openDrawer('drawer-cita')" draggable="true"><strong>14:30 · Ana B.</strong><span>Pedicure spa · 75 min</span></button>
+          <div class="evt blocked" style="top:450px;height:90px"><strong>Bloqueado · Capacitación</strong></div>
+        </div>
+      </div>
+    </div>
+    <p class="caption mt16">⇕ Arrastra una cita para reprogramarla. El sistema impide soltarla sobre un horario ocupado o bloqueado (prevención de duplicados).</p>
+  </main>
+</div>
+
+<!-- Drawer detalle de cita -->
+<div class="drawer" id="drawer-cita" role="dialog" aria-label="Detalle de cita">
+  <div style="padding:28px">
+    <div class="flex jcb aic mb16">
+      <h3>Cita T05-4821</h3>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeDrawer('drawer-cita')">✕</button>
+    </div>
+    <div class="flex gap8 mb24"><span class="badge badge-confirmada">Confirmada</span><span class="badge badge-parcial">Anticipo pagado</span></div>
+    <div class="card card-body mb16" style="background:var(--ivory)">
+      <dl class="small" style="display:grid;grid-template-columns:auto 1fr;gap:10px 20px">
+        <dt class="muted">Clienta</dt><dd><strong>M. Fernanda López</strong> · 312 555 0134</dd>
+        <dt class="muted">Servicio</dt><dd><strong>Gel semipermanente</strong> · 60 min</dd>
+        <dt class="muted">Horario</dt><dd>Mar 15 jul · 16:30 – 17:30</dd>
+        <dt class="muted">Pagos</dt><dd>Anticipo $150 ✓ · Saldo $270</dd>
+      </dl>
+    </div>
+    <div style="display:grid;gap:8px">
+      <button class="btn btn-primary" onclick="toast('Ver modal en Dashboard: Cambiar estado')">Cambiar estado</button>
+      <button class="btn btn-secondary" onclick="toast('Ver modal en Dashboard: Registrar pago')">Registrar pago</button>
+      <button class="btn btn-light" onclick="toast('Reprogramación: arrastra el bloque o edita la cita')">Reprogramar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>
+.cal-col-h{
+  padding:12px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);
+  font-size:var(--small);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  position:sticky;top:0;background:var(--white);z-index:2;
+}
+.cal-hours{display:flex;flex-direction:column;font-size:var(--label);color:var(--ink-50)}
+.cal-hours span{height:60px;padding:4px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cal-col{
+  position:relative;border-left:1px solid var(--line);height:540px;
+  background:repeating-linear-gradient(to bottom,transparent,transparent 59px,var(--line) 59px,var(--line) 60px);
+}
+.evt{
+  position:absolute;left:6px;right:6px;border:none;border-radius:var(--r-sm);padding:8px 12px;
+  text-align:left;font-size:var(--label);display:flex;flex-direction:column;gap:1px;overflow:hidden;
+  cursor:grab;box-shadow:var(--shadow-1);border-left:3px solid currentColor;
+}
+.evt strong{font-size:var(--caption)}
+.evt:hover{box-shadow:var(--shadow-2)}
+.evt.blocked{
+  background:repeating-linear-gradient(45deg,var(--sand-tint),var(--sand-tint) 6px,#EBE2D5 6px,#EBE2D5 12px);
+  color:var(--ink-50);cursor:not-allowed;border-left:3px solid var(--line-strong);
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta — Tono 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tono05.css">
+</head>
+<body data-page="cuenta">
+
+<div id="site-header"></div>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="flex jcb aic mb32" style="flex-wrap:wrap;gap:16px">
+      <div class="flex aic gap16">
+        <span class="avatar lg">MF</span>
+        <div><h1 style="font-size:1.8rem">Hola, María Fernanda</h1><p class="caption">Clienta desde marzo 2025 · 8 citas</p></div>
+      </div>
+      <a class="btn btn-primary" href="reservar.html">＋ Nueva cita</a>
+    </div>
+
+    <div class="tabs mb8" data-tabs="#cuenta-panels">
+      <button class="tab is-active" data-target="#c-resumen">Resumen</button>
+      <button class="tab" data-target="#c-citas">Mis citas</button>
+      <button class="tab" data-target="#c-favoritos">Favoritos</button>
+      <button class="tab" data-target="#c-pagos">Pagos</button>
+      <button class="tab" data-target="#c-perfil">Perfil</button>
+      <button class="tab" data-target="#c-notif">Notificaciones</button>
+      <button class="tab" data-target="#c-vacio">« Vista sin citas »</button>
+    </div>
+
+    <div id="cuenta-panels">
+      <!-- RESUMEN -->
+      <div class="tab-panel is-active" id="c-resumen">
+        <div class="grid" style="align-items:start">
+          <div style="grid-column:span 7" class="cp-a">
+            <div class="card" style="border-color:var(--wine);border-width:1px">
+              <div class="card-body">
+                <div class="flex jcb aic mb16" style="flex-wrap:wrap;gap:8px">
+                  <h3 style="font-size:1.3rem">Tu próxima cita</h3>
+                  <span class="badge badge-confirmada">Confirmada</span>
+                </div>
+                <div class="flex gap16 aic mb16" style="flex-wrap:wrap">
+                  <div style="background:var(--wine);color:var(--white);border-radius:var(--r-md);padding:12px 18px;text-align:center;min-width:84px">
+                    <div class="caption" style="color:var(--clay)">JUL</div>
+                    <div class="serif" style="font-size:1.9rem;line-height:1">15</div>
+                    <div class="caption" style="color:rgba(255,252,248,.8)">16:30</div>
+                  </div>
+                  <div style="flex:1;min-width:200px">
+                    <strong>Gel semipermanente</strong>
+                    <p class="small muted">con Fernanda Ríos · 60 min<br>Código T05-4821</p>
+                    <p class="caption mt8">Anticipo pagado <strong style="color:var(--sage)">$150</strong> · Saldo en salón <strong>$270</strong></p>
+                  </div>
+                </div>
+                <div class="flex gap8" style="flex-wrap:wrap">
+                  <button class="btn btn-secondary btn-sm" onclick="openModal('modal-reprogramar')">Reprogramar</button>
+                  <button class="btn btn-light btn-sm" onclick="toast('Evento agregado a tu calendario')">＋ Calendario</button>
+                  <a class="btn btn-light btn-sm" href="contacto.html">Cómo llegar</a>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--error)" onclick="openModal('modal-cancelar')">Cancelar cita</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-warning mt24">
+              <span aria-hidden="true">★</span>
+              <div style="flex:1"><strong>Tienes una reseña pendiente</strong>¿Cómo estuvo tu pedicure spa con Daniela el 28 de junio?</div>
+              <button class="btn btn-sm btn-secondary" onclick="toast('¡Gracias por tu reseña!')">Calificar</button>
+            </div>
+          </div>
+
+          <div style="grid-column:span 5" class="cp-b">
+            <div class="card card-body mb16">
+              <h4 class="mb16">Tus preferencias</h4>
+              <dl class="small" style="display:grid;gap:8px">
+                <div class="flex jcb"><dt class="muted">Manicurista favorita</dt><dd><strong>Fernanda R.</strong></dd></div>
+                <div class="flex jcb"><dt class="muted">Forma preferida</dt><dd><strong>Almendra</strong></dd></div>
+                <div class="flex jcb"><dt class="muted">Alergias</dt><dd><strong>Ninguna registrada</strong></dd></div>
+              </dl>
+            </div>
+            <div class="card card-body">
+              <h4 class="mb16">Historial reciente</h4>
+              <div class="small" style="display:grid;gap:12px">
+                <div class="flex jcb"><span>Pedicure spa · 28 jun</span><span class="badge badge-completada">Completada</span></div>
+                <div class="flex jcb"><span>Gel semipermanente · 30 may</span><span class="badge badge-completada">Completada</span></div>
+                <div class="flex jcb"><span>Acrílico nail art · 18 abr</span><span class="badge badge-cancelada">Cancelada</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIS CITAS -->
+      <div class="tab-panel" id="c-citas">
+        <div class="table-wrap hide-mobile">
+          <table class="tbl">
+            <thead><tr><th>Fecha</th><th>Servicio</th><th>Manicurista</th><th>Pago</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>15 jul · 16:30</strong></td><td>Gel semipermanente</td><td>Fernanda R.</td><td><span class="badge badge-parcial">Anticipo $150</span></td><td><span class="badge badge-confirmada">Confirmada</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="openDrawer('drawer-cita')">Ver detalle</button></td></tr>
+              <tr><td>28 jun · 12:00</td><td>Pedicure spa</td><td>Daniela T.</td><td><span class="badge badge-pagado">Pagado $520</span></td><td><span class="badge badge-completada">Completada</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="toast('Comprobante descargado')">Comprobante</button></td></tr>
+              <tr><td>30 may · 17:00</td><td>Gel semipermanente</td><td>Fernanda R.</td><td><span class="badge badge-pagado">Pagado $420</span></td><td><span class="badge badge-completada">Completada</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="toast('Comprobante descargado')">Comprobante</button></td></tr>
+              <tr><td>18 abr · 10:00</td><td>Acrílico con nail art</td><td>Valeria M.</td><td><span class="badge badge-parcial">Crédito $250</span></td><td><span class="badge badge-cancelada">Cancelada</span></td>
+                <td><button class="btn btn-ghost btn-sm">Ver detalle</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Versión tarjetas móvil -->
+        <div class="show-mobile" style="display:none;flex-direction:column;gap:12px">
+          <div class="card card-body">
+            <div class="flex jcb aic mb8"><strong>15 jul · 16:30</strong><span class="badge badge-confirmada">Confirmada</span></div>
+            <p class="small muted mb8">Gel semipermanente · Fernanda R.</p>
+            <button class="btn btn-secondary btn-sm" style="width:100%" onclick="openDrawer('drawer-cita')">Ver detalle</button>
+          </div>
+          <div class="card card-body">
+            <div class="flex jcb aic mb8"><strong>28 jun · 12:00</strong><span class="badge badge-completada">Completada</span></div>
+            <p class="small muted mb8">Pedicure spa · Daniela T.</p>
+            <button class="btn btn-light btn-sm" style="width:100%">Descargar comprobante</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAVORITOS -->
+      <div class="tab-panel" id="c-favoritos">
+        <p class="muted small mb24">Muestra estos diseños al reservar: tu manicurista los verá antes de tu cita.</p>
+        <div class="grid">
+          <figure class="card" style="grid-column:span 4"><div class="card-img"><img src="assets/img/hero.jpg" alt="Azul cerámica"></div>
+            <div class="card-body flex jcb aic" style="padding:16px 20px"><div><strong class="small">Azul cerámica</strong><p class="caption">Fernanda R.</p></div><a class="btn btn-primary btn-sm" href="reservar.html">Reservar así</a></div></figure>
+          <figure class="card" style="grid-column:span 4"><div class="card-img tint-clay"><img src="assets/img/editorial.jpg" alt="Trazo dorado"></div>
+            <div class="card-body flex jcb aic" style="padding:16px 20px"><div><strong class="small">Trazo dorado</strong><p class="caption">Valeria M.</p></div><a class="btn btn-primary btn-sm" href="reservar.html">Reservar así</a></div></figure>
+        </div>
+      </div>
+
+      <!-- PAGOS -->
+      <div class="tab-panel" id="c-pagos">
+        <div class="grid" style="align-items:start">
+          <div style="grid-column:span 7" class="cp-a">
+            <h4 class="mb16">Historial de pagos</h4>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>Fecha</th><th>Concepto</th><th class="num">Monto</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>10 jul</td><td>Anticipo · Gel semipermanente</td><td class="num">$150</td><td><span class="badge badge-pagado">Aprobado</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Comprobante descargado')">PDF</button></td></tr>
+                  <tr><td>28 jun</td><td>Saldo · Pedicure spa</td><td class="num">$340</td><td><span class="badge badge-pagado">Aprobado</span></td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+                  <tr><td>28 jun</td><td>Anticipo · Pedicure spa</td><td class="num">$180</td><td><span class="badge badge-pagado">Aprobado</span></td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="grid-column:span 5" class="cp-b">
+            <h4 class="mb16">Método de pago</h4>
+            <div class="card card-body flex aic gap16">
+              <span style="font-weight:700;color:#2D9CDB;font-size:.85rem">mercado<br>pago</span>
+              <div style="flex:1"><strong class="small">Visa •••• 4821</strong><p class="caption">Predeterminada para anticipos</p></div>
+              <button class="btn btn-light btn-sm">Cambiar</button>
+            </div>
+            <div class="alert alert-success mt16"><span>◈</span><div><strong>Crédito disponible: $250</strong>Por tu cita cancelada del 18 abr. Se aplicará automáticamente en tu próxima reserva.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFIL -->
+      <div class="tab-panel" id="c-perfil">
+        <div class="grid">
+          <div style="grid-column:span 6" class="cp-a">
+            <div class="field"><label for="p-nombre">Nombre completo</label><input class="input is-completed" id="p-nombre" value="María Fernanda López"></div>
+            <div class="field"><label for="p-tel">Teléfono</label><input class="input is-completed" id="p-tel" value="312 555 0134"></div>
+            <div class="field"><label for="p-mail">Correo</label><input class="input is-completed" id="p-mail" value="mf.lopez@gmail.com"></div>
+            <div class="field"><label for="p-forma">Forma preferida</label>
+              <select class="select" id="p-forma"><option>Almendra</option><option>Coffin</option><option>Cuadrada</option><option>Ovalada</option><option>Corta natural</option></select></div>
+            <div class="field"><label for="p-alergias">Alergias o sensibilidad</label><textarea class="textarea" id="p-alergias" placeholder="Cuéntanos si algún producto te ha causado molestias"></textarea></div>
+            <button class="btn btn-primary" onclick="demoLoading(this,800,()=>toast('Perfil actualizado'))">Guardar cambios</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICACIONES -->
+      <div class="tab-panel" id="c-notif">
+        <div style="max-width:640px;display:grid;gap:4px">
+          <div class="card card-body flex gap16" style="border-left:3px solid var(--sage)">
+            <div style="flex:1"><strong class="small">Tu cita del 15 de julio está confirmada</strong><p class="caption">Hace 2 días · Anticipo de $150 recibido</p></div>
+          </div>
+          <div class="card card-body flex gap16">
+            <div style="flex:1"><strong class="small">Recordatorio: cita mañana 16:30</strong><p class="caption">Se enviará el 14 de julio por WhatsApp y correo</p></div>
+          </div>
+          <div class="card card-body flex gap16">
+            <div style="flex:1"><strong class="small">Julio: −15% en gel entre semana</strong><p class="caption">Hace 1 semana · Usa el código VERANO15</p></div>
+          </div>
+          <h4 class="mt24 mb16">Preferencias de aviso</h4>
+          <label class="check mb8"><input type="checkbox" checked> <span class="small">Recordatorios por WhatsApp (24 h antes)</span></label>
+          <label class="check mb8"><input type="checkbox" checked> <span class="small">Confirmaciones por correo</span></label>
+          <label class="check"><input type="checkbox"> <span class="small">Promociones y novedades de temporada</span></label>
+        </div>
+      </div>
+
+      <!-- ESTADO VACÍO -->
+      <div class="tab-panel" id="c-vacio">
+        <div class="empty">
+          <div class="empty-icon">✿</div>
+          <h3>Aún no tienes reservaciones</h3>
+          <p>Cuando agendes tu primera cita aparecerá aquí, junto con tus recordatorios, pagos y comprobantes.</p>
+          <a class="btn btn-primary" href="reservar.html">Agendar mi primera cita</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Drawer detalle de cita -->
+<div class="drawer" id="drawer-cita" role="dialog" aria-label="Detalle de la cita">
+  <div style="padding:28px">
+    <div class="flex jcb aic mb24">
+      <h3>Detalle de tu cita</h3>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeDrawer('drawer-cita')">✕</button>
+    </div>
+    <span class="badge badge-confirmada mb16" style="margin-bottom:16px">Confirmada</span>
+    <div class="card card-body mt16 mb24" style="background:var(--ivory)">
+      <dl class="small" style="display:grid;grid-template-columns:auto 1fr;gap:10px 20px">
+        <dt class="muted">Código</dt><dd><strong>T05-4821</strong></dd>
+        <dt class="muted">Servicio</dt><dd><strong>Gel semipermanente</strong> · 60 min</dd>
+        <dt class="muted">Manicurista</dt><dd><strong>Fernanda Ríos</strong></dd>
+        <dt class="muted">Fecha</dt><dd><strong>Miércoles 15 de julio, 16:30</strong></dd>
+        <dt class="muted">Total</dt><dd>$420 MXN</dd>
+        <dt class="muted">Anticipo</dt><dd style="color:var(--sage)"><strong>$150 pagado ✓</strong></dd>
+        <dt class="muted">Saldo</dt><dd><strong>$270</strong> — se paga en el salón</dd>
+      </dl>
+    </div>
+    <h4 class="mb8">Tus notas</h4>
+    <p class="small muted mb24">“Quiero algo similar a mi favorito Azul cerámica, en tono más claro.”</p>
+    <div style="display:grid;gap:8px">
+      <button class="btn btn-secondary" onclick="closeDrawer('drawer-cita');openModal('modal-reprogramar')">Reprogramar cita</button>
+      <button class="btn btn-light" onclick="toast('Comprobante descargado')">Descargar comprobante</button>
+      <button class="btn btn-ghost" style="color:var(--error)" onclick="closeDrawer('drawer-cita');openModal('modal-cancelar')">Cancelar cita</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal reprogramar -->
+<div class="overlay" id="modal-reprogramar" role="dialog" aria-modal="true" aria-labelledby="mrp-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mrp-t">Reprogramar tu cita</h3><p>¿Necesitas cambiar tus planes? Sin costo hasta 24 h antes.</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-reprogramar')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info mb24"><span>ⓘ</span><div>Cita actual: <strong>mié 15 jul, 16:30</strong> con Fernanda R. Tu anticipo de $150 se transfiere a la nueva fecha.</div></div>
+      <div class="field"><label>Nueva fecha</label>
+        <div class="chip-row"><button class="chip">Jue 16 jul</button><button class="chip is-active">Vie 17 jul</button><button class="chip">Sáb 18 jul</button><button class="chip">Mar 21 jul</button></div></div>
+      <div class="field"><label>Horario disponible</label>
+        <div class="slots"><button class="slot">10:00</button><button class="slot is-selected">12:30</button><button class="slot" disabled>16:00</button><button class="slot">17:30</button></div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" onclick="closeModal('modal-reprogramar')">Conservar mi cita</button>
+      <button class="btn btn-primary" onclick="demoLoading(this,1000,()=>{closeModal('modal-reprogramar');toast('Cita reprogramada al vie 17 jul, 12:30 ✓')})">Confirmar cambio</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal cancelar -->
+<div class="overlay" id="modal-cancelar" role="dialog" aria-modal="true" aria-labelledby="mc-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mc-t">¿Cancelar tu cita?</h3><p>Lamentamos que no puedas venir. Esto es lo que pasa al cancelar:</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-cancelar')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-success mb16"><span>✓</span><div><strong>Cancelas con más de 24 h de anticipación</strong>Tu anticipo de $150 se convierte en crédito para tu siguiente visita (o solicita reembolso).</div></div>
+      <div class="field"><label for="mc-motivo">Cuéntanos el motivo <span class="muted" style="text-transform:none">(opcional)</span></label>
+        <select class="select" id="mc-motivo"><option>Prefiero no decirlo</option><option>Surgió un imprevisto</option><option>Encontré otro horario</option><option>Motivos de salud</option></select></div>
+      <label class="check"><input type="checkbox" id="mc-conf"> <span class="small">Entiendo que mi horario se liberará para otras clientas.</span></label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('modal-cancelar')">Conservar mi cita</button>
+      <button class="btn btn-danger" onclick="if(!document.getElementById('mc-conf').checked){toast('Confirma la casilla para continuar','error');return}demoLoading(this,1000,()=>{closeModal('modal-cancelar');toast('Cita cancelada. Tu crédito de $150 ya está disponible.')})">Cancelar cita</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/tono05.js"></script>
+<style>
+@media(max-width:900px){.cp-a,.cp-b{grid-column:span 8!important}}
+@media(max-width:700px){.cp-a,.cp-b{grid-column:span 4!important}.show-mobile{display:flex!important}#c-favoritos .card{grid-column:span 4!important}}
+@media(max-width:900px){#c-favoritos .card{grid-column:span 4}}
+</style>
+</body>
+</html>

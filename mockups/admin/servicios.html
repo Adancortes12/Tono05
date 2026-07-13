@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de servicios — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="serv">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Servicios</span></nav>
+        <h1 style="font-size:1.9rem">Gestión de servicios</h1>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-servicio')">＋ Crear servicio</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Servicio</th><th>Categoría</th><th class="num">Precio</th><th class="num">Anticipo</th><th class="num">Duración</th><th>Manicuristas</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gel semipermanente</strong><br><span class="caption">38 citas este mes · VERANO15 aplicable</span></td><td>Gel</td><td class="num">$420</td><td class="num">$150</td><td class="num">60 min</td><td>FR · VM · DT</td><td><span class="badge badge-confirmada">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-servicio')">Editar</button></td></tr>
+          <tr><td><strong>Acrílico con nail art</strong><br><span class="caption">24 citas este mes · precio “desde”</span></td><td>Nail Art</td><td class="num">$720+</td><td class="num">$250</td><td class="num">120 min</td><td>FR · VM</td><td><span class="badge badge-confirmada">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-servicio')">Editar</button></td></tr>
+          <tr><td><strong>Acrílico natural</strong></td><td>Acrílico</td><td class="num">$550</td><td class="num">$200</td><td class="num">90 min</td><td>VM · DT</td><td><span class="badge badge-confirmada">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-servicio')">Editar</button></td></tr>
+          <tr><td><strong>Pedicure spa</strong></td><td>Pedicure</td><td class="num">$520</td><td class="num">$180</td><td class="num">75 min</td><td>DT</td><td><span class="badge badge-confirmada">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-servicio')">Editar</button></td></tr>
+          <tr><td><strong>Manicura clásica</strong></td><td>Natural</td><td class="num">$300</td><td class="num">$100</td><td class="num">45 min</td><td>FR · VM · DT</td><td><span class="badge badge-confirmada">Activo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openModal('modal-servicio')">Editar</button></td></tr>
+          <tr style="opacity:.65"><td><strong>Baño de acrílico</strong><br><span class="caption">Pausado durante temporada alta</span></td><td>Acrílico</td><td class="num">$460</td><td class="num">$150</td><td class="num">75 min</td><td>VM</td><td><span class="badge badge-completada">Inactivo</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="toast('Servicio reactivado ✓')">Activar</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:1.25rem" class="mt32 mb16">Complementos</h3>
+    <div class="table-wrap" style="max-width:720px">
+      <table class="tbl">
+        <thead><tr><th>Complemento</th><th class="num">Precio</th><th class="num">Tiempo extra</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Retiro de producto previo</td><td class="num">$180</td><td class="num">+30 min</td><td><span class="badge badge-confirmada">Activo</span></td><td><button class="btn btn-ghost btn-sm">Editar</button></td></tr>
+          <tr><td>Pedrería y charms</td><td class="num">$80+</td><td class="num">+15 min</td><td><span class="badge badge-confirmada">Activo</span></td><td><button class="btn btn-ghost btn-sm">Editar</button></td></tr>
+          <tr><td>Efecto cromo o aurora</td><td class="num">$120</td><td class="num">+10 min</td><td><span class="badge badge-confirmada">Activo</span></td><td><button class="btn btn-ghost btn-sm">Editar</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Modal crear/editar servicio -->
+<div class="overlay" id="modal-servicio" role="dialog" aria-modal="true" aria-labelledby="ms-t">
+  <div class="modal modal-wide sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="ms-t">Editar servicio</h3><p>Los cambios se reflejan de inmediato en el sitio público. <span style="color:var(--sage);font-weight:600">● Autoguardado activo</span></p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-servicio')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 20px" id="ms-grid">
+        <div class="field" style="grid-column:1/-1"><label for="s-nombre">Nombre del servicio</label><input class="input is-completed" id="s-nombre" value="Gel semipermanente"></div>
+        <div class="field"><label for="s-cat">Categoría</label><select class="select" id="s-cat"><option>Gel</option><option>Natural</option><option>Acrílico</option><option>Nail Art</option><option>Pedicure</option></select></div>
+        <div class="field"><label for="s-dur">Duración (min)</label><input class="input is-completed" id="s-dur" inputmode="numeric" value="60"></div>
+        <div class="field"><label for="s-precio">Precio (MXN)</label><input class="input is-completed" id="s-precio" inputmode="decimal" value="420"></div>
+        <div class="field"><label for="s-anticipo">Anticipo (MXN)</label><input class="input is-completed" id="s-anticipo" inputmode="decimal" value="150">
+          <p class="hint">Se cobra en línea al reservar y se descuenta del total.</p></div>
+        <div class="field" style="grid-column:1/-1"><label for="s-desc">Descripción breve</label>
+          <textarea class="textarea" id="s-desc" style="min-height:80px">Color de larga duración con acabado espejo hasta por 3 semanas.</textarea></div>
+        <div class="field" style="grid-column:1/-1"><label>Fotografías</label>
+          <div class="flex gap12" style="flex-wrap:wrap">
+            <img src="../assets/img/servicio1.jpg" alt="" style="width:88px;height:66px;object-fit:cover;border-radius:var(--r-sm)">
+            <img src="../assets/img/hero.jpg" alt="" style="width:88px;height:66px;object-fit:cover;border-radius:var(--r-sm)">
+            <button class="btn btn-light" style="width:88px;height:66px;border-style:dashed;font-size:20px" aria-label="Agregar fotografía">＋</button>
+          </div></div>
+        <div class="field"><label>Manicuristas autorizadas</label>
+          <label class="check mb8"><input type="checkbox" checked> <span class="small">Fernanda Ríos</span></label>
+          <label class="check mb8"><input type="checkbox" checked> <span class="small">Valeria Mendoza</span></label>
+          <label class="check"><input type="checkbox" checked> <span class="small">Daniela Torres</span></label>
+        </div>
+        <div class="field"><label>Promociones aplicables</label>
+          <label class="check mb8"><input type="checkbox" checked> <span class="small">VERANO15 (−15% entre semana)</span></label>
+          <label class="check"><input type="checkbox"> <span class="small">Cumpleañera (−10%)</span></label>
+          <label class="check mt16" style="align-items:center"><input type="checkbox" checked> <span class="small"><strong>Servicio activo</strong> (visible y reservable)</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between">
+      <button class="btn btn-ghost" style="color:var(--error)" onclick="closeModal('modal-servicio');toast('El servicio requiere confirmación para eliminarse','error')">Eliminar servicio</button>
+      <div class="flex gap12">
+        <button class="btn btn-light" onclick="closeModal('modal-servicio')">Cancelar</button>
+        <button class="btn btn-primary" onclick="demoLoading(this,900,()=>{closeModal('modal-servicio');toast('Servicio guardado ✓')})">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<style>@media(max-width:700px){#ms-grid{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

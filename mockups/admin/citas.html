@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de citas — Tono 05 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tono05.css">
+</head>
+<body data-admin="citas">
+
+<div class="admin">
+  <div id="admin-sidebar"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <nav class="breadcrumbs mb8"><a href="index.html">Admin</a> / <span>Citas</span></nav>
+        <h1 style="font-size:1.9rem">Gestión de citas</h1>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="toast('Modal Nueva cita — ver Dashboard')">＋ Nueva cita</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="flex gap12 mb24 aic" style="flex-wrap:wrap">
+      <input class="input" placeholder="Buscar por clienta, código o teléfono…" style="max-width:320px;min-height:40px" aria-label="Buscar citas">
+      <select class="select" style="width:auto;min-height:40px;padding:8px 44px 8px 16px" aria-label="Filtrar por estado"><option>Todos los estados</option><option>Pendiente</option><option>Confirmada</option><option>En proceso</option><option>Completada</option><option>Cancelada</option><option>No asistió</option></select>
+      <select class="select" style="width:auto;min-height:40px;padding:8px 44px 8px 16px" aria-label="Filtrar por manicurista"><option>Todas las manicuristas</option><option>Fernanda</option><option>Valeria</option><option>Daniela</option></select>
+      <select class="select" style="width:auto;min-height:40px;padding:8px 44px 8px 16px" aria-label="Periodo"><option>Esta semana</option><option>Hoy</option><option>Este mes</option><option>Personalizado…</option></select>
+      <span style="flex:1"></span>
+      <div class="tabs" style="border:1px solid var(--line);background:var(--white);border-radius:var(--r-sm);padding:2px">
+        <button class="tab is-active" style="padding:6px 14px;border:none;background:var(--ink);color:var(--white);border-radius:6px">☰ Tabla</button>
+        <button class="tab" style="padding:6px 14px;border:none" onclick="toast('Vista de tarjetas (como en móvil)')">▦ Tarjetas</button>
+      </div>
+    </div>
+
+    <!-- Acciones masivas -->
+    <div class="alert alert-info mb16" id="bulk" hidden>
+      <span>☑</span>
+      <div class="flex aic gap12" style="flex:1;flex-wrap:wrap"><strong id="bulk-n">2 citas seleccionadas</strong>
+        <button class="btn btn-sm btn-secondary" onclick="toast('Recordatorios enviados')">Enviar recordatorio</button>
+        <button class="btn btn-sm btn-light" onclick="toast('Citas exportadas')">Exportar</button>
+        <button class="btn btn-sm btn-ghost" style="color:var(--error)" onclick="toast('Selecciona el modal de cancelación por cita','error')">Cancelar citas</button>
+      </div>
+    </div>
+
+    <div class="table-wrap hide-mobile">
+      <table class="tbl">
+        <thead><tr>
+          <th style="width:36px"><input type="checkbox" aria-label="Seleccionar todas" onchange="document.querySelectorAll('.rowck').forEach(c=>c.checked=this.checked);bulk()"></th>
+          <th>Código ▲</th><th>Fecha y hora</th><th>Clienta</th><th>Servicio</th><th>Manicurista</th><th>Pago</th><th>Estado</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4826</strong></td><td>Lun 14 · 10:00</td><td>Brenda Cortés</td><td>Gel semipermanente</td><td>Fernanda</td><td><span class="badge badge-rechazado">Rechazado</span></td><td><span class="badge badge-pendiente">Pendiente</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4821</strong></td><td>Mar 15 · 16:30</td><td>M. Fernanda López</td><td>Gel semipermanente</td><td>Fernanda</td><td><span class="badge badge-parcial">Anticipo $150</span></td><td><span class="badge badge-confirmada">Confirmada</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4820</strong></td><td>Mar 15 · 12:00</td><td>Karla Núñez</td><td>Acrílico natural</td><td>Valeria</td><td><span class="badge badge-parcial">Anticipo $200</span></td><td><span class="badge badge-confirmada">Confirmada</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4817</strong></td><td>Sáb 12 · 11:30</td><td>Sofía Herrera</td><td>Gel semipermanente</td><td>Fernanda</td><td><span class="badge badge-pagado">Pagado $420</span></td><td><span class="badge badge-proceso">En proceso</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4812</strong></td><td>Sáb 12 · 10:00</td><td>Lucía Ramos</td><td>Manicura clásica</td><td>Daniela</td><td><span class="badge badge-pagado">Pagado $300</span></td><td><span class="badge badge-completada">Completada</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4799</strong></td><td>Jue 10 · 17:00</td><td>Paty Miranda</td><td>Pedicure spa</td><td>Daniela</td><td><span class="badge badge-parcial">Crédito $180</span></td><td><span class="badge badge-cancelada">Cancelada</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+          <tr><td><input type="checkbox" class="rowck" onchange="bulk()"></td><td><strong>T05-4791</strong></td><td>Mié 9 · 13:00</td><td>Alejandra Ruiz</td><td>Acrílico con nail art</td><td>Valeria</td><td><span class="badge badge-parcial">Retenido $250</span></td><td><span class="badge badge-noshow">No asistió</span></td><td><button class="btn btn-ghost btn-sm" onclick="menuCtx(event)">⋯</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Vista tarjetas móvil -->
+    <div class="show-mobile" style="display:none;flex-direction:column;gap:12px">
+      <div class="card card-body">
+        <div class="flex jcb aic mb8"><strong>T05-4821 · Mar 15, 16:30</strong><span class="badge badge-confirmada">Confirmada</span></div>
+        <p class="small muted mb8">M. Fernanda López · Gel semipermanente · Fernanda</p>
+        <div class="flex jcb aic"><span class="badge badge-parcial">Anticipo $150</span><button class="btn btn-secondary btn-sm" onclick="menuCtx(event)">Acciones ⋯</button></div>
+      </div>
+      <div class="card card-body">
+        <div class="flex jcb aic mb8"><strong>T05-4826 · Lun 14, 10:00</strong><span class="badge badge-pendiente">Pendiente</span></div>
+        <p class="small muted mb8">Brenda Cortés · Gel semipermanente · Fernanda</p>
+        <div class="flex jcb aic"><span class="badge badge-rechazado">Pago rechazado</span><button class="btn btn-secondary btn-sm" onclick="menuCtx(event)">Acciones ⋯</button></div>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn" disabled>←</button>
+      <button class="page-btn is-active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><span class="caption" style="padding:0 8px">…</span><button class="page-btn">12</button>
+      <button class="page-btn">→</button>
+    </div>
+    <p class="caption tac mt8">Mostrando 7 de 84 citas</p>
+  </main>
+</div>
+
+<!-- Menú contextual -->
+<div id="ctx" style="position:fixed;z-index:250;display:none;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-2);min-width:200px;overflow:hidden">
+  <button class="ctx-i" onclick="ctxClose();toast('Abriendo detalle…')">Ver detalle completo</button>
+  <button class="ctx-i" onclick="ctxClose();toast('Ver modal Cambiar estado en Dashboard')">Cambiar estado</button>
+  <button class="ctx-i" onclick="ctxClose();toast('Ver modal Registrar pago en Dashboard')">Registrar pago</button>
+  <button class="ctx-i" onclick="ctxClose();toast('Recordatorio enviado ✓')">Enviar recordatorio</button>
+  <button class="ctx-i" style="color:var(--error)" onclick="ctxClose();toast('Ver modal de cancelación en Dashboard')">Cancelar cita</button>
+</div>
+
+<script src="../assets/tono05.js"></script>
+<script>
+function bulk(){
+  const n=document.querySelectorAll(".rowck:checked").length;
+  document.getElementById("bulk").hidden=!n;
+  document.getElementById("bulk-n").textContent=n+(n===1?" cita seleccionada":" citas seleccionadas");
+}
+function menuCtx(e){
+  e.stopPropagation();
+  const m=document.getElementById("ctx");
+  m.style.display="block";
+  const r=e.currentTarget.getBoundingClientRect();
+  m.style.top=Math.min(innerHeight-240,r.bottom+4)+"px";
+  m.style.left=Math.max(8,r.right-200)+"px";
+}
+function ctxClose(){document.getElementById("ctx").style.display="none"}
+document.addEventListener("click",ctxClose);
+</script>
+<style>
+.ctx-i{display:block;width:100%;text-align:left;padding:11px 16px;border:none;background:none;font-size:var(--small)}
+.ctx-i:hover{background:var(--ivory)}
+@media(max-width:700px){.show-mobile{display:flex!important}}
+</style>
+</body>
+</html>

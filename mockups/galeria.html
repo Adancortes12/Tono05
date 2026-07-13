@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail Art — Galería · Tono 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tono05.css">
+</head>
+<body data-page="galeria">
+
+<div id="site-header"></div>
+
+<section class="section-tight" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="grid" style="align-items:end">
+      <div style="grid-column:span 7" class="gh">
+        <span class="eyebrow">Galería</span>
+        <h1 style="font-size:clamp(2.2rem,4vw,3.4rem)">Nail art hecho<br><em class="italic" style="color:var(--wine)">a tu tono</em></h1>
+      </div>
+      <p class="muted" style="grid-column:9/span 4" >Guarda tus favoritos ♡ y muéstralos al reservar: tu manicurista los verá antes de tu cita.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="flex jcb aic mb32" style="gap:16px;flex-wrap:wrap">
+      <div class="chip-row">
+        <button class="chip is-active">Todos</button>
+        <button class="chip">Minimalista</button>
+        <button class="chip">Francés moderno</button>
+        <button class="chip">3D / Relieve</button>
+        <button class="chip">Foil y cromo</button>
+        <button class="chip">Temporada</button>
+      </div>
+      <div class="flex gap8">
+        <button class="chip" onclick="openModal('modal-filtros-gal')">Forma ▾</button>
+        <button class="chip" onclick="openModal('modal-filtros-gal')">Color ▾</button>
+      </div>
+    </div>
+
+    <div class="masonry">
+      <figure class="m-item" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/hero.jpg" alt="Azul cerámica con relieve">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Azul cerámica</strong><span>3D · Gel · Fernanda R.</span></figcaption>
+      </figure>
+      <figure class="m-item tall tint-clay" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/editorial.jpg" alt="Trazo dorado minimalista">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Trazo dorado</strong><span>Minimalista · Gel · Valeria M.</span></figcaption>
+      </figure>
+      <figure class="m-item tint-soft" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/servicio1.jpg" alt="Nude seda">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Nude seda</strong><span>Natural · Acrílico · Daniela T.</span></figcaption>
+      </figure>
+      <figure class="m-item tint-mono tall" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/hero.jpg" alt="Contraste grafito">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Contraste grafito</strong><span>Francés moderno · Fernanda R.</span></figcaption>
+      </figure>
+      <figure class="m-item tint-warm" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/editorial.jpg" alt="Ámbar de verano">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Ámbar de verano</strong><span>Temporada · Gel · Valeria M.</span></figcaption>
+      </figure>
+      <figure class="m-item tint-cool" onclick="openModal('modal-lightbox')">
+        <img src="assets/img/servicio1.jpg" alt="Bruma lila">
+        <button class="fav" aria-label="Guardar como favorito" onclick="fav(event,this)">♡</button>
+        <figcaption><strong>Bruma lila</strong><span>Foil y cromo · Acrílico · Daniela T.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn" disabled aria-label="Anterior">←</button>
+      <button class="page-btn is-active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn" aria-label="Siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox con info del trabajo -->
+<div class="overlay" id="modal-lightbox" role="dialog" aria-modal="true" aria-label="Diseño ampliado">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <div><h3>Azul cerámica</h3><p>Relieve 3D sobre gel semipermanente</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-lightbox')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img src="assets/img/hero.jpg" alt="Azul cerámica, vista ampliada" style="border-radius:var(--r-sm);width:100%;aspect-ratio:16/10;object-fit:cover">
+      <dl class="small mt16" style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px">
+        <dt class="muted">Técnica</dt><dd><strong>Gel + relieve 3D</strong></dd>
+        <dt class="muted">Servicio</dt><dd><a href="servicio.html" style="color:var(--wine)">Acrílico con nail art · desde $720</a></dd>
+        <dt class="muted">Manicurista</dt><dd><a href="manicurista.html" style="color:var(--wine)">Fernanda Ríos</a></dd>
+        <dt class="muted">Duración aprox.</dt><dd><strong>120 min</strong></dd>
+      </dl>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between">
+      <button class="btn btn-light" onclick="toast('Guardado en tus favoritos ♥')">♡ Guardar favorito</button>
+      <a class="btn btn-primary" href="reservar.html">Reservar un diseño parecido</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal filtros galería -->
+<div class="overlay" id="modal-filtros-gal" role="dialog" aria-modal="true" aria-labelledby="mfg-t">
+  <div class="modal sheet-on-mobile">
+    <div class="modal-head">
+      <div><h3 id="mfg-t">Filtrar diseños</h3><p>Combina estilo, forma, color y temporada.</p></div>
+      <button class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-filtros-gal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Forma</label><div class="chip-row"><button class="chip">Almendra</button><button class="chip">Coffin</button><button class="chip">Cuadrada</button><button class="chip">Ovalada</button><button class="chip">Corta natural</button></div></div>
+      <div class="field"><label>Color dominante</label><div class="chip-row"><button class="chip">Nude</button><button class="chip">Azules</button><button class="chip">Arcilla</button><button class="chip">Vino</button><button class="chip">Metálicos</button></div></div>
+      <div class="field"><label>Temporada</label><div class="chip-row"><button class="chip">Verano 2026</button><button class="chip">Clásicos</button></div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" onclick="closeModal('modal-filtros-gal')">Limpiar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-filtros-gal');toast('Filtros aplicados')">Ver resultados</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/tono05.js"></script>
+<script>
+document.querySelectorAll(".chip-row .chip").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("is-active")));
+function fav(e,btn){
+  e.stopPropagation();
+  const on=btn.textContent==="♥";
+  btn.textContent=on?"♡":"♥";
+  toast(on?"Se quitó de tus favoritos":"Guardado en tus favoritos ♥");
+}
+</script>
+<style>
+.masonry{columns:3;column-gap:24px}
+@media(max-width:900px){.masonry{columns:2}}
+@media(max-width:600px){.masonry{columns:1}}
+.m-item{
+  break-inside:avoid;margin-bottom:24px;position:relative;border-radius:var(--r-md);
+  overflow:hidden;cursor:zoom-in;background:var(--sand-tint);
+}
+.m-item img{width:100%;transition:transform .5s}
+.m-item:hover img{transform:scale(1.03)}
+.m-item.tall img{aspect-ratio:3/4;object-fit:cover}
+.m-item figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;
+  background:linear-gradient(transparent,rgba(36,33,31,.72));color:var(--white);
+  font-size:var(--caption);display:flex;flex-direction:column;
+}
+.m-item figcaption span{opacity:.8}
+.fav{
+  position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+  border:none;background:rgba(255,252,248,.92);font-size:17px;color:var(--wine);
+  box-shadow:var(--shadow-1);
+}
+.fav:hover{background:var(--white)}
+@media(max-width:900px){.gh{grid-column:span 8!important}.gh+p{grid-column:span 8!important;margin-top:16px}}
+@media(max-width:600px){.gh,.gh+p{grid-column:span 4!important}}
+</style>
+</body>
+</html>
